@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Pick N Buy</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <style>
+      body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; }
+      .sidebar { min-height: 100vh; background: #343a40; color: white; }
+      .sidebar a { color: white; padding: 15px; display: block; text-decoration: none; }
+      .sidebar a:hover { background: #495057; }
+      .card { margin-bottom: 20px; }
+      .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; }
+      .stat-card.users { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+      .stat-card.carts { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+      .stat-card.messages { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+      table { font-size: 14px; }
+      .json-view { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar p-0">
+          <h4 class="p-3 text-center border-bottom">Pick N Buy Admin</h4>
+          <a href="#" onclick="showSection('overview')"><i class="fas fa-home me-2"></i> Overview</a>
+          <a href="#" onclick="showSection('users')"><i class="fas fa-users me-2"></i> Users</a>
+          <a href="#" onclick="showSection('carts')"><i class="fas fa-shopping-cart me-2"></i> Carts</a>
+          <a href="#" onclick="showSection('messages')"><i class="fas fa-envelope me-2"></i> Messages</a>
+          <a href="index.html"><i class="fas fa-arrow-left me-2"></i> Back to Site</a>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+          <h2 class="mb-4">Admin Dashboard</h2>
+          
+          <!-- Stats Cards -->
+          <div class="row mb-4" id="stats-section">
+            <div class="col-md-3">
+              <div class="card stat-card users">
+                <div class="card-body text-center">
+                  <h3 id="total-users">0</h3>
+                  <p>Total Users</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card stat-card carts">
+                <div class="card-body text-center">
+                  <h3 id="total-carts">0</h3>
+                  <p>Total Carts</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card stat-card messages">
+                <div class="card-body text-center">
+                  <h3 id="total-messages">0</h3>
+                  <p>Total Messages</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Users Section -->
+          <div id="users-section" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h5>Registered Users</h5>
+              </div>
+              <div class="card-body">
+                <div class="json-view">
+                  <pre id="users-data">Loading...</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Carts Section -->
+          <div id="carts-section" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h5>Shopping Carts</h5>
+              </div>
+              <div class="card-body">
+                <div class="json-view">
+                  <pre id="carts-data">Loading...</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Messages Section -->
+          <div id="messages-section" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h5>Contact Messages</h5>
+              </div>
+              <div class="card-body">
+                <div class="json-view">
+                  <pre id="messages-data">Loading...</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let adminData = null;
+      
+      async function loadAdminData() {
+        try {
+          const res = await fetch('/api/admin/data');
+          adminData = await res.json();
+          displayData();
+        } catch (err) {
+          alert('Failed to load admin data');
+        }
+      }
+      
+      function displayData() {
+        // Update stats
+        document.getElementById('total-users').textContent = adminData.totalUsers || 0;
+        document.getElementById('total-carts').textContent = adminData.totalCarts || 0;
+        document.getElementById('total-messages').textContent = adminData.totalMessages || 0;
+        
+        // Display data
+        document.getElementById('users-data').textContent = JSON.stringify(adminData.users, null, 2);
+        document.getElementById('carts-data').textContent = JSON.stringify(adminData.carts, null, 2);
+        document.getElementById('messages-data').textContent = JSON.stringify(adminData.messages, null, 2);
+      }
+      
+      function showSection(section) {
+        // Hide all sections
+        document.getElementById('stats-section').style.display = 'none';
+        document.getElementById('users-section').style.display = 'none';
+        document.getElementById('carts-section').style.display = 'none';
+        document.getElementById('messages-section').style.display = 'none';
+        
+        // Show selected section
+        if (section === 'overview') {
+          document.getElementById('stats-section').style.display = 'flex';
+        } else {
+          document.getElementById(section + '-section').style.display = 'block';
+        }
+      }
+      
+      loadAdminData();
+    </script>
+  </body>
+</html>

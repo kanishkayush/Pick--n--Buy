@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - Pick N Buy</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .checkout-section { background: #f8f9fa; padding: 30px; border-radius: 10px; }
+      .payment-form { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+      .order-summary { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; }
+      .success-message { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; display: none; }
+      .order-confirmation { background: #cce5ff; color: #004085; padding: 20px; border-radius: 8px; display: none; }
+    </style>
+  </head>
+  <body>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-shopping-bag me-2"></i> picknbuy.</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span><i id="bar" class="fas fa-bars"></i></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">Cart</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cart header -->
+    <section id="blog-home" class="pt-5 mt-5 container">
+      <h2 class="font-weight-bold pt-5">Shopping Cart</h2>
+      <hr />
+    </section>
+
+    <!-- Cart and Checkout Section -->
+    <section class="container my-5">
+      <div class="row">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+          <table width="100%" class="table">
+            <thead>
+              <tr>
+                <td>Remove</td>
+                <td>Image</td>
+                <td>Product</td>
+                <td>Price</td>
+                <td>Quantity</td>
+                <td>Total</td>
+              </tr>
+            </thead>
+            <tbody id="cart-body">
+              <tr>
+                <td colspan="6" class="text-center">Your cart is empty.</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <!-- Continue Shopping -->
+          <a href="shop.html" class="btn btn-outline-primary">← Continue Shopping</a>
+        </div>
+        
+        <!-- Checkout Section -->
+        <div class="col-lg-4">
+          <div class="checkout-section">
+            <h4 class="mb-4">Checkout</h4>
+            
+            <!-- Order Summary -->
+            <div class="order-summary mb-4">
+              <h5>Order Summary</h5>
+              <hr />
+              <p>Items: <span id="item-count">0</span></p>
+              <p>Subtotal: <strong>Rs <span id="subtotal">0</span></strong></p>
+              <p>Shipping: <span>Free</span></p>
+              <hr />
+              <h5>Total: <strong>Rs <span id="total">0</span></strong></h5>
+            </div>
+            
+            <!-- Payment Form -->
+            <div class="payment-form" id="payment-section">
+              <h5 class="mb-3">Payment Details</h5>
+              
+              <!-- Payment Method Selection -->
+              <div class="mb-3">
+                <label class="form-label">Payment Method</label>
+                <select class="form-control" id="payment-method">
+                  <option value="card">Credit/Debit Card</option>
+                  <option value="upi">UPI</option>
+                  <option value="cod">Cash on Delivery</option>
+                </select>
+              </div>
+              
+              <!-- Card Payment (Default) -->
+              <div id="card-payment">
+                <div class="mb-3">
+                  <label class="form-label">Cardholder Name</label>
+                  <input type="text" class="form-control" id="card-name" placeholder="John Doe">
+                </div>
+                
+                <div class="mb-3">
+                  <label class="form-label">Card Number</label>
+                  <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="text" class="form-control" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">CVV</label>
+                    <input type="text" class="form-control" id="card-cvv" placeholder="123" maxlength="4">
+                  </div>
+                </div>
+              </div>
+              
+              <!-- UPI Payment -->
+              <div id="upi-payment" style="display:none;">
+                <div class="mb-3">
+                  <label class="form-label">UPI ID</label>
+                  <input type="text" class="form-control" id="upi-id" placeholder="yourname@upi">
+                  <small class="text-muted">Example: john@upi, mobile@upi, etc.</small>
+                </div>
+                <div class="alert alert-info">
+                  <small><i class="fas fa-info-circle"></i> Pay using any UPI app (Google Pay, PhonePe, Paytm, etc.)</small>
+                </div>
+              </div>
+              
+              <!-- Cash on Delivery -->
+              <div id="cod-payment" style="display:none;">
+                <div class="alert alert-warning">
+                  <small><i class="fas fa-money-bill-wave"></i> Pay Rs <span id="cod-amount">0</span> at delivery</small>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="your@email.com" required>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label">Shipping Address</label>
+                <textarea class="form-control" id="address" rows="2" placeholder="Full address" required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-success w-100 py-2" id="pay-btn">
+                <i class="fas fa-lock me-2"></i>Pay Rs <span id="pay-amount">0</span>
+              </button>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message mt-3" id="success-message">
+              <h5><i class="fas fa-check-circle me-2"></i>Payment Successful!</h5>
+              <p id="success-text"></p>
+            </div>
+            
+            <!-- Order Confirmation -->
+            <div class="order-confirmation mt-3" id="order-confirmation">
+              <h5><i class="fas fa-truck me-2"></i>Order Confirmed!</h5>
+              <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+              <p><strong>Amount Paid:</strong> Rs <span id="order-amount"></span></p>
+              <p><strong>Email:</strong> <span id="order-email"></span></p>
+              <hr />
+              <p class="mb-0">Thank you for shopping with Pick N Buy!</p>
+              <a href="index.html" class="btn btn-primary mt-3">Continue Shopping</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-5">
+      <div class="row container mx-auto pt-5">
+        <div class="footer-one col-lg-3 col-md-6 col-12">
+          <img src="img/logo2.png" alt="Pick N Buy" style="max-width: 150px;">
+          <p class="pt-3">Pick N Buy is your one-stop shop for all fashion needs.</p>
+        </div>
+        <div class="footer-one col-lg-3 col-md-6 col-12">
+          <h5 class="pb-2">Featured</h5>
+          <ul class="text-uppercase list-unstyled">
+            <li><a href="#">men</a></li>
+            <li><a href="#">women</a></li>
+            <li><a href="#">shoes</a></li>
+            <li><a href="#">clothes</a></li>
+          </ul>
+        </div>
+        <div class="footer-one col-lg-3 col-md-6 col-12">
+          <h5 class="pb-2">Contact Us</h5>
+          <div>
+            <h6>ADDRESS</h6>
+            <p>MUJ Jaipur, Rajasthan, India</p>
+          </div>
+          <div>
+            <h6>PHONE</h6>
+            <p>+91 94718 14255</p>
+          </div>
+          <div>
+            <h6>EMAIL</h6>
+            <p>support@picknbuy.com</p>
+          </div>
+        </div>
+        <div class="footer-one col-lg-3 col-md-6 col-12">
+          <h5 class="pb-2">Instagram</h5>
+          <div class="row">
+            <img class="img-fluid w-25 h-100 m-2" src="img/insta/1.jpg" alt="Instagram 1">
+            <img class="img-fluid w-25 h-100 m-2" src="img/insta/2.jpg" alt="Instagram 2">
+            <img class="img-fluid w-25 h-100 m-2" src="img/insta/3.jpg" alt="Instagram 3">
+            <img class="img-fluid w-25 h-100 m-2" src="img/insta/4.jpg" alt="Instagram 4">
+          </div>
+        </div>
+      </div>
+      <div class="copyright mt-5">
+        <div class="row container mx-auto">
+          <div class="col-lg-3 col-md-6 col-12">
+            <img src="img/payment.png" alt="Payment Methods">
+          </div>
+          <div class="col-lg-4 col-md-6 col-12">
+            <p>Pick N Buy © 2024. All Rights Reserved</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="/js/cart-page.js"></script>
+    <script>
+      // Load cart data and update order summary
+      async function loadOrderSummary() {
+        try {
+          const res = await fetch('/api/cart');
+          const data = await res.json();
+          
+          // Update order summary
+          document.getElementById('item-count').textContent = data.count || 0;
+          document.getElementById('subtotal').textContent = data.subtotal || 0;
+          document.getElementById('total').textContent = data.subtotal || 0;
+          document.getElementById('pay-amount').textContent = data.subtotal || 0;
+          document.getElementById('cod-amount').textContent = data.subtotal || 0;
+          
+          return data;
+        } catch (err) {
+          console.error('Failed to load cart:', err);
+          return { items: [], subtotal: 0, count: 0 };
+        }
+      }
+      
+      // Load order summary on page load
+      document.addEventListener('DOMContentLoaded', loadOrderSummary);
+      
+      // Format card number input
+      document.getElementById('card-number').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+        let formatted = value.match(/.{1,4}/g)?.join(' ') || '';
+        e.target.value = formatted;
+      });
+      
+      // Format expiry date
+      document.getElementById('card-expiry').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length >= 2) {
+          value = value.substring(0, 2) + '/' + value.substring(2);
+        }
+        e.target.value = value;
+      });
+      
+      // Payment method selection
+      document.getElementById('payment-method').addEventListener('change', function(e) {
+        const method = e.target.value;
+        
+        // Hide all payment fields
+        document.getElementById('card-payment').style.display = 'none';
+        document.getElementById('upi-payment').style.display = 'none';
+        document.getElementById('cod-payment').style.display = 'none';
+        
+        // Show selected payment fields
+        if (method === 'card') {
+          document.getElementById('card-payment').style.display = 'block';
+          // Make card fields required
+          document.getElementById('card-name').required = true;
+          document.getElementById('card-number').required = true;
+          document.getElementById('card-expiry').required = true;
+          document.getElementById('card-cvv').required = true;
+          document.getElementById('upi-id').required = false;
+        } else if (method === 'upi') {
+          document.getElementById('upi-payment').style.display = 'block';
+          // Make UPI field required
+          document.getElementById('card-name').required = false;
+          document.getElementById('card-number').required = false;
+          document.getElementById('card-expiry').required = false;
+          document.getElementById('card-cvv').required = false;
+          document.getElementById('upi-id').required = true;
+        } else if (method === 'cod') {
+          document.getElementById('cod-payment').style.display = 'block';
+          // No required fields for COD
+          document.getElementById('card-name').required = false;
+          document.getElementById('card-number').required = false;
+          document.getElementById('card-expiry').required = false;
+          document.getElementById('card-cvv').required = false;
+          document.getElementById('upi-id').required = false;
+        }
+      });
+      
+      // Handle payment form submission
+      document.getElementById('payment-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const total = parseFloat(document.getElementById('total').textContent);
+        if (total <= 0) {
+          alert('Your cart is empty!');
+          return;
+        }
+        
+        const paymentMethod = document.getElementById('payment-method').value;
+        const paymentData = {
+          paymentMethod: paymentMethod,
+          name: document.getElementById('card-name').value,
+          cardNumber: document.getElementById('card-number').value,
+          expiry: document.getElementById('card-expiry').value,
+          cvv: document.getElementById('card-cvv').value,
+          upiId: document.getElementById('upi-id').value,
+          email: document.getElementById('email').value,
+          address: document.getElementById('address').value,
+          amount: total
+        };
+        
+        try {
+          document.getElementById('pay-btn').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+          document.getElementById('pay-btn').disabled = true;
+          
+          const res = await fetch('/api/payment/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(paymentData)
+          });
+          
+          const data = await res.json();
+          
+          if (data.success) {
+            // Hide payment form
+            document.getElementById('payment-section').style.display = 'none';
+            
+            // Show order confirmation
+            document.getElementById('order-confirmation').style.display = 'block';
+            document.getElementById('order-id').textContent = data.orderId;
+            document.getElementById('order-amount').textContent = data.amount;
+            document.getElementById('order-email').textContent = document.getElementById('email').value;
+            
+            // Clear cart
+            await fetch('/api/cart/clear', { method: 'POST' });
+            document.getElementById('cart-body').innerHTML = '<tr><td colspan="6" class="text-center">Order placed successfully!</td></tr>';
+            document.getElementById('item-count').textContent = '0';
+            document.getElementById('subtotal').textContent = '0';
+            document.getElementById('total').textContent = '0';
+            document.getElementById('pay-amount').textContent = '0';
+          } else {
+            alert('Payment failed: ' + data.error);
+          }
+        } catch (err) {
+          alert('Payment error: ' + err.message);
+        } finally {
+          document.getElementById('pay-btn').innerHTML = '<i class="fas fa-lock me-2"></i>Pay Rs <span id="pay-amount">0</span>';
+          document.getElementById('pay-btn').disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

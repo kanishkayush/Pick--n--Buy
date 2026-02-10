@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Pick N Buy</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html"><i class="fas fa-shopping-bag me-2"></i> picknbuy.</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span><i id="bar" class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact.html">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="/signup.html">Sign Up / Login</a></li>
+        <li class="nav-item"><button id="logoutBtn" class="btn btn-link nav-link">Logout</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="sproduct container" style="margin-top:120px">
+  <div class="row">
+    <div class="col-lg-6"><img class="img-fluid" src="img/featured/1.jpg" alt="Sport Boots"></div>
+    <div class="col-lg-6">
+      <h2>Sport Boots</h2>
+      <p class="text-muted">Rs 4999</p>
+      <input type="number" min="1" value="1" class="form-control w-25 mb-3">
+      <button class="btn btn-dark" id="addToCart" data-id="sport-boots">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<footer class="mt-5 py-5">
+  <!-- (same footer as index.html) -->
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/sproduct.js"></script>
+</body>
+</html>
